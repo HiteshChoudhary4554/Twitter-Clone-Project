@@ -1,0 +1,6 @@
+.env
+.env.sample
+*.env.*
+.gitignore
+node_modules
+package.json
