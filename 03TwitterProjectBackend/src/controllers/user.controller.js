@@ -105,8 +105,8 @@ const loginUser = asyncHandler(async (req, res) => {
 
   const options = {
   httpOnly: true,
-  secure: false, // local development ke liye false
-  sameSite: "lax",
+  secure: true, 
+  sameSite: "None",
 };
 
 
@@ -339,7 +339,7 @@ const getUserDetailById = asyncHandler(async (req, res) => {
   });
 });
 
-const userVerify = asyncHandler(async (req, res) => {
+const   userVerify = asyncHandler(async (req, res) => {
   const { accessToken } = req.cookies || req.headers.cookie.split('=')[1];  
 
   if (!accessToken) {
