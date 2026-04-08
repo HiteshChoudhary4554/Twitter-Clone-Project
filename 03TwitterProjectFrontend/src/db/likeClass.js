@@ -7,7 +7,9 @@ class likeClass {
 
   async like({ id }) {
     try {
-      const like = await axios.post(`${this.server}/like/like-tweet/${id}`);      
+      const like = await axios.post(`${this.server}/like/like-tweet/${id}`,{}, {
+        withCredentials: true,
+      });
       return like.data;
     } catch (error) {
       console.error(error);
@@ -18,7 +20,10 @@ class likeClass {
   async unLike({ id }) {
     try {
       const result = await axios.delete(
-        `${this.server}/like/unlike/tweet/${id}`
+        `${this.server}/like/unlike/tweet/${id}`,
+        {
+          withCredentials: true,
+        },
       );
       return result.data;
     } catch (error) {
@@ -30,7 +35,10 @@ class likeClass {
   async likeCount({ id }) {
     try {
       const count = await axios.get(
-        `${this.server}/like/like-count/tweet/${id}`
+        `${this.server}/like/like-count/tweet/${id}`,
+        {
+          withCredentials: true,
+        },
       );
 
       return count.data;
@@ -42,7 +50,12 @@ class likeClass {
 
   async likeList({ id }) {
     try {
-      const list = await axios.get(`${this.server}/like/like-list/tweet/${id}`);
+      const list = await axios.get(
+        `${this.server}/like/like-list/tweet/${id}`,
+        {
+          withCredentials: true,
+        },
+      );
       return list.data;
     } catch (error) {
       console.error(error);
@@ -52,11 +65,16 @@ class likeClass {
 
   async isLiked({ id }) {
     try {
-      const response = await axios.get(`${this.server}/like/isliked/tweet/${id}`)
+      const response = await axios.get(
+        `${this.server}/like/isliked/tweet/${id}`,
+        {
+          withCredentials: true,
+        },
+      );
       return response.data.data.isLiked;
     } catch (error) {
       console.error(error);
-      throw error
+      throw error;
     }
   }
 }

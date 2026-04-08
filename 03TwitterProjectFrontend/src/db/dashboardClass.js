@@ -8,7 +8,9 @@ class dashboardClass {
   async allTweet({ page, limit }) {
     try {
       const tweets = await axios.get(
-        `${this.server}/dashboard/all/tweets?page=${page}&limit=${limit}`
+        `${this.server}/dashboard/all/tweets?page=${page}&limit=${limit}`,{
+    withCredentials: true,
+  }
       );
       return tweets.data;
     } catch (error) {
@@ -20,7 +22,9 @@ class dashboardClass {
   async allUser({ page, limit }) {
     try {
       const allUser = await axios.get(
-        `${this.server}/dashboard/all/user?page=${page}&limit=${limit}`
+        `${this.server}/dashboard/all/user?page=${page}&limit=${limit}`,{
+    withCredentials: true,
+  }
       );
 
       return allUser.data;

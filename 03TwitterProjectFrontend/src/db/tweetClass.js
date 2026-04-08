@@ -17,6 +17,7 @@ class tweetClass {
         headers: {
           "Content-Type": "multipart/form-data",
         },
+        withCredentials: true,
       });
 
       return tweet;
@@ -27,8 +28,10 @@ class tweetClass {
   }
 
   async getTweetById({ id }) {
-    try {      
-      const tweet = await axios.get(`${this.server}/tweet/get-tweet/${id}`);
+    try {
+      const tweet = await axios.get(`${this.server}/tweet/get-tweet/${id}`, {
+        withCredentials: true,
+      });
       return tweet.data;
     } catch (error) {
       console.error(error);
@@ -41,6 +44,7 @@ class tweetClass {
       const tweets = await axios({
         method: "get",
         url: `${this.server}/tweet/all-tweet/${id}?page=${page}&limit=${limit}`,
+        withCredentials: true,
       });
 
       return tweets.data;
@@ -58,6 +62,7 @@ class tweetClass {
         data: {
           content,
         },
+        withCredentials: true,
       });
 
       return tweet.data;
@@ -70,7 +75,8 @@ class tweetClass {
   async deleteTweet({ id }) {
     try {
       const tweet = await axios.delete(
-        `${this.server}/tweet/delete/tweet/${id}`
+        `${this.server}/tweet/delete/tweet/${id}`,
+        { withCredentials: true },
       );
 
       return tweet;

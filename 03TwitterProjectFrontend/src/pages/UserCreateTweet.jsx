@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 import { Tweet } from "../db/tweetClass.js";
 import Input from "../components/Input.jsx";
 import Editor from "../components/Editor.jsx";
-import signUpError from "../utils/FormError.js";
 function UserCreateTweet() {
   const [loader, setLoader] = useState(false);
   const [error, setError] = useState(false);

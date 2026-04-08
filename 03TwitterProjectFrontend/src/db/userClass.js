@@ -23,7 +23,6 @@ class UserClass {
         },
         withCredentials: true,
       });
-      console.log("user -------",user);
       
       if (user) {
         try {
@@ -67,6 +66,7 @@ class UserClass {
       });
       return user.data;
     } catch (error) {
+    
       console.error(error);
       throw error;
     }

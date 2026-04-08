@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 
 const verifyJwt = async (req, res, next) => {
   try {
-    const { accessToken } = req.cookies || req.headers.cookie.split('=')[1];
+    const { accessToken } = req.cookies || req.headers.cookie.split('=')[1];    
 
     if (!accessToken) {
       throw new apiError(400, 'does not exist accessToken..');
@@ -22,11 +22,12 @@ const verifyJwt = async (req, res, next) => {
     const user = await User.findById(decodedToken._id).select(
       '-password -refreshToken',
     );
-
+    
     if (!user) {
       throw new apiError(400, 'invalid user id in the database');
     }
-    req.user = user;
+
+    req.user = user;    
 
     next();
   } catch (error) {
