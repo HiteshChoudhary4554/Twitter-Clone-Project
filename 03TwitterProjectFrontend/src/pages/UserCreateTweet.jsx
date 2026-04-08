@@ -52,7 +52,7 @@ function UserCreateTweet() {
           <Controller
             name="content"
             rules={{
-              required: ,
+              required: "content required",
             }}
             control={control}
             render={({ field }) => {
